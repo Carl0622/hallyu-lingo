@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { analyzeKpopLyrics, generateSpeech, playAudioBuffer } from '../services/geminiService';
-import { SongAnalysis } from '../types';
+import type { SongAnalysis } from '../types';
 
 const KPopAnalyzer: React.FC = () => {
   const [input, setInput] = useState('');

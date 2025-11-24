@@ -1,9 +1,12 @@
-export enum AppMode {
-  HOME = 'HOME',
-  DRAMA = 'DRAMA',
-  KPOP = 'KPOP',
-  FLASHCARDS = 'FLASHCARDS'
-}
+
+export const AppMode = {
+  HOME: 'HOME',
+  DRAMA: 'DRAMA',
+  KPOP: 'KPOP',
+  FLASHCARDS: 'FLASHCARDS'
+} as const;
+
+export type AppMode = typeof AppMode[keyof typeof AppMode];
 
 export interface Message {
   id: string;
@@ -48,4 +51,6 @@ export interface UserProgress {
   learnedCards: string[]; // List of Hangul text (used as ID)
   reviewQueue: string[]; // List of Hangul text to review
   generatedCards: FlashcardData[]; // AI generated cards stored locally
+  currentStreak: number; // Current spelling streak
+  bestStreak: number; // All-time best streak
 }

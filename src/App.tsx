@@ -1,5 +1,7 @@
+
 import React, { useState, useEffect } from 'react';
-import { AppMode, UserProgress } from './types';
+import { AppMode } from './types';
+import type { UserProgress } from './types';
 import DramaMode from './components/DramaMode';
 import KPopAnalyzer from './components/KPopAnalyzer';
 import Flashcards from './components/Flashcards';
@@ -83,7 +85,9 @@ const Home: React.FC<{ setCurrentMode: (mode: AppMode) => void }> = ({ setCurren
     completedScenarios: [],
     learnedCards: [],
     reviewQueue: [],
-    generatedCards: []
+    generatedCards: [],
+    currentStreak: 0,
+    bestStreak: 0
   });
 
   useEffect(() => {

@@ -1,5 +1,6 @@
+
 import React, { useState, useEffect, useRef } from 'react';
-import { Message, Scenario } from '../types';
+import type { Message, Scenario } from '../types';
 import { DRAMA_SCENARIOS } from '../constants';
 import { generateDramaResponse, generateSpeech, playAudioBuffer } from '../services/geminiService';
 import { completeScenario } from '../services/progressService';

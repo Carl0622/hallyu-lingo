@@ -1,4 +1,5 @@
-import { UserProgress, FlashcardData } from '../types';
+
+import type { UserProgress, FlashcardData } from '../types';
 
 const STORAGE_KEY = 'hallyu_lingo_progress';
 
@@ -7,13 +8,19 @@ const defaultProgress: UserProgress = {
   completedScenarios: [],
   learnedCards: [],
   reviewQueue: [],
-  generatedCards: []
+  generatedCards: [],
+  currentStreak: 0,
+  bestStreak: 0
 };
 
 export const getProgress = (): UserProgress => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : defaultProgress;
+    if (!stored) return defaultProgress;
+    
+    const parsed = JSON.parse(stored);
+    // Merge with default to handle potential missing fields from older versions
+    return { ...defaultProgress, ...parsed };
   } catch (e) {
     return defaultProgress;
   }
@@ -84,4 +91,27 @@ export const completeScenario = (scenarioId: string): UserProgress => {
     return updated;
   }
   return current;
+};
+
+export const updateSpellingStreak = (isCorrect: boolean): UserProgress => {
+  const current = getProgress();
+  let newCurrentStreak = current.currentStreak;
+  let newBestStreak = current.bestStreak;
+
+  if (isCorrect) {
+    newCurrentStreak += 1;
+    if (newCurrentStreak > newBestStreak) {
+      newBestStreak = newCurrentStreak;
+    }
+  } else {
+    newCurrentStreak = 0;
+  }
+
+  const updated = {
+    ...current,
+    currentStreak: newCurrentStreak,
+    bestStreak: newBestStreak
+  };
+  saveProgress(updated);
+  return updated;
 };

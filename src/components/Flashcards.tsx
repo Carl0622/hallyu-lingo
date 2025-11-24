@@ -1,8 +1,9 @@
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { BASIC_HANGUL } from '../constants';
 import { generateSpeech, playAudioBuffer, generateFlashcardBatch } from '../services/geminiService';
-import { getProgress, markCardAsLearned, markCardForReview, saveGeneratedCards } from '../services/progressService';
-import { FlashcardData } from '../types';
+import { getProgress, markCardAsLearned, markCardForReview, saveGeneratedCards, updateSpellingStreak } from '../services/progressService';
+import type { FlashcardData } from '../types';
 
 type StudyMode = 'browse' | 'review' | 'collection' | 'spelling';
 
@@ -21,6 +22,7 @@ const Flashcards: React.FC = () => {
   const [spellingStatus, setSpellingStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [showHint, setShowHint] = useState(false);
   const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   
   // Track if we have reached the end of the current session
   const [sessionComplete, setSessionComplete] = useState(false);
@@ -58,7 +60,10 @@ const Flashcards: React.FC = () => {
     setSpellingInput('');
     setSpellingStatus('idle');
     setShowHint(false);
-    setStreak(0);
+    
+    // Load persistent streak data
+    setStreak(currentProgress.currentStreak || 0);
+    setBestStreak(currentProgress.bestStreak || 0);
   }, [mode]);
 
   // Initial load
@@ -140,9 +145,15 @@ const Flashcards: React.FC = () => {
     const cleanInput = spellingInput.trim().replace(/\s+/g, '');
     const cleanTarget = currentCard.hangul.replace(/\s+/g, '');
 
-    if (cleanInput === cleanTarget) {
+    const isCorrect = cleanInput === cleanTarget;
+    
+    // Update persistent streak
+    const updatedProgress = updateSpellingStreak(isCorrect);
+    setStreak(updatedProgress.currentStreak);
+    setBestStreak(updatedProgress.bestStreak);
+
+    if (isCorrect) {
       setSpellingStatus('correct');
-      setStreak(prev => prev + 1);
       playAudio(currentCard.hangul);
       // Auto advance after 1.5s
       setTimeout(() => {
@@ -150,7 +161,6 @@ const Flashcards: React.FC = () => {
       }, 1500);
     } else {
       setSpellingStatus('wrong');
-      setStreak(0);
       // If wrong, play audio anyway so they hear it
       playAudio(currentCard.hangul);
     }
@@ -305,15 +315,23 @@ const Flashcards: React.FC = () => {
            <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl"></div>
            <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
 
-           {/* Streak Counter */}
-           <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/40 px-3 py-1 rounded-full border border-orange-500/30">
-              <span className="text-xl animate-pulse-slow">🔥</span>
-              <span key={streak} className={`text-orange-400 font-bold font-mono text-lg ${streak > 0 ? 'animate-pop-in' : ''}`}>
-                {streak}
-              </span>
+           {/* Streak Counter with Best Score */}
+           <div className="absolute top-4 left-4 flex gap-2">
+             <div className="flex items-center gap-2 bg-black/40 px-3 py-1 rounded-full border border-orange-500/30" title="当前连对">
+                <span className="text-xl animate-pulse-slow">🔥</span>
+                <span key={streak} className={`text-orange-400 font-bold font-mono text-lg ${streak > 0 ? 'animate-pop-in' : ''}`}>
+                  {streak}
+                </span>
+             </div>
+             {bestStreak > 0 && (
+               <div className="flex items-center gap-2 bg-black/40 px-3 py-1 rounded-full border border-yellow-500/30" title="历史最高">
+                  <span className="text-lg">🏆</span>
+                  <span className="text-yellow-400 font-bold font-mono text-lg">{bestStreak}</span>
+               </div>
+             )}
            </div>
 
-           <div className="text-center relative z-10 mt-6">
+           <div className="text-center relative z-10 mt-12">
              <span className="text-xs font-bold px-2 py-1 bg-white/5 rounded uppercase tracking-wider text-gray-400 mb-4 inline-block">
                {currentCard.category || 'TEST'}
              </span>

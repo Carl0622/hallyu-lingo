@@ -1,5 +1,6 @@
-import { GoogleGenAI, Modality, Type } from "@google/genai";
-import { Message, SongAnalysis, FlashcardData } from "../types";
+
+import { GoogleGenAI, Modality } from "@google/genai";
+import type { Message, SongAnalysis, FlashcardData } from "../types";
 
 // Helper to get API Key safely in both local and Vite production environments
 const getApiKey = () => {
