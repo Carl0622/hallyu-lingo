@@ -1,4 +1,3 @@
-
 import type { UserProgress, FlashcardData } from '../types';
 
 const STORAGE_KEY = 'hallyu_lingo_progress';

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import type { Message, Scenario } from '../types';
 import { DRAMA_SCENARIOS } from '../constants';

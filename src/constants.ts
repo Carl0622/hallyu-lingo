@@ -1,4 +1,4 @@
-import { FlashcardData, Scenario } from "./types";
+import type { FlashcardData, Scenario } from "./types";
 
 export const DRAMA_SCENARIOS: Scenario[] = [
   {

@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Modality } from "@google/genai";
 import type { Message, SongAnalysis, FlashcardData } from "../types";
 

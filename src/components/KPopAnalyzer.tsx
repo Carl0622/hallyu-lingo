@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { analyzeKpopLyrics, generateSpeech, playAudioBuffer } from '../services/geminiService';
 import type { SongAnalysis } from '../types';

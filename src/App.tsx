@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { AppMode } from './types';
 import type { UserProgress } from './types';

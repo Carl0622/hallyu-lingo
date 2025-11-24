@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback } from 'react';
 import { BASIC_HANGUL } from '../constants';
 import { generateSpeech, playAudioBuffer, generateFlashcardBatch } from '../services/geminiService';

@@ -1,4 +1,3 @@
-
 export const AppMode = {
   HOME: 'HOME',
   DRAMA: 'DRAMA',
